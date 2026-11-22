@@ -34,6 +34,11 @@ final class Session
             ini_set('session.sid_bits_per_character', '6');
         }
         ini_set('session.gc_maxlifetime', (string) (60 * 60 * 12));
+        // Las sesiones viven en storage/cache/sessions, que ningún cron del sistema limpia. Con
+        // gc_probability = 0 (valor por defecto en Debian/Ubuntu) los archivos se acumularían sin límite
+        // (cada visita a un formulario crea uno): PHP las borra en ~1 de cada 100 arranques.
+        ini_set('session.gc_probability', '1');
+        ini_set('session.gc_divisor', '100');
         session_name('mubf_s');
         session_set_cookie_params([
             'lifetime' => 0,
