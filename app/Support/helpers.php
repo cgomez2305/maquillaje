@@ -98,27 +98,6 @@ function phone_display(string $e164): string
     return $e164;
 }
 
-/** Enmascarado para el socio: «+57 300 ••• 4412» */
-function mask_phone(?string $e164): string
-{
-    if (!$e164) {
-        return '—';
-    }
-    if (preg_match('/^\+57(\d{3})\d{3}(\d{4})$/', $e164, $m)) {
-        return "+57 {$m[1]} ••• {$m[2]}";
-    }
-    return substr($e164, 0, 4) . ' ••• ' . substr($e164, -4);
-}
-
-function mask_email(?string $email): string
-{
-    if (!$email || !str_contains($email, '@')) {
-        return '—';
-    }
-    [$user, $domain] = explode('@', $email, 2);
-    return mb_substr($user, 0, 1) . '•••@' . $domain;
-}
-
 /** Fecha/hora UTC de la BD → DateTimeImmutable en Bogotá. */
 function local_time(string|DateTimeInterface|null $utc): ?DateTimeImmutable
 {

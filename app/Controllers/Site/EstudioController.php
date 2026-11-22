@@ -63,7 +63,7 @@ final class EstudioController extends Controller
                 $errors['fecha'] = 'Elige una fecha válida.';
                 $date = null;
             } elseif ($date < $min) {
-                $errors['fecha'] = 'Agendamos con mínimo 2 días de anticipación. Para hoy o mañana, escríbenos por WhatsApp.';
+                $errors['fecha'] = 'Agendamos con mínimo ' . (int) config('app.booking.min_days_ahead', 2) . ' días de anticipación. Para hoy o mañana, escríbenos por WhatsApp.';
             } elseif ($date > $today->modify('+2 years')) {
                 $errors['fecha'] = 'Elige una fecha dentro de los próximos dos años.';
             }

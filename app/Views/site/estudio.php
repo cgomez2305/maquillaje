@@ -122,7 +122,7 @@ $fcls = static fn(string $field): string => 'f' . (isset($errors[$field]) ? ' ha
       <div class="<?= $fcls('mensaje') ?>"><label for="msg">Mensaje</label><textarea id="msg" name="mensaje" rows="3" maxlength="400" placeholder="Número de personas, referencias de look"<?= $aria('mensaje') ?>><?= e($old['mensaje'] ?? '') ?></textarea><?= $err('mensaje') ?></div>
       <div class="est-send">
         <button class="btn" type="submit"><?= icon('whatsapp') ?> Enviar por WhatsApp</button>
-        <p class="est-note">Tus datos no se guardan en la web: van solo en el mensaje que tú envías. Mínimo 2 días de anticipación.</p>
+        <p class="est-note">Tus datos no se guardan en la web: van solo en el mensaje que tú envías. Mínimo <?= (int) config('app.booking.min_days_ahead', 2) ?> días de anticipación.</p>
       </div>
     </form>
   </div>

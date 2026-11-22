@@ -78,7 +78,7 @@ $rows = [
       </div>
     </article>
     <?php endforeach; ?>
-    <p class="sv-policy">Agenda con mínimo 2 días de anticipación. La fecha se separa con un abono del 50 % por Nequi o Bancolombia (te enviamos los datos por WhatsApp); si no puedes asistir, reagendamos. Avísanos cualquier cambio con 1 día de anticipación.</p>
+    <p class="sv-policy">Agenda con mínimo <?= (int) config('app.booking.min_days_ahead', 2) ?> días de anticipación. La fecha se separa con un abono del <?= (int) config('app.booking.deposit_percent', 50) ?> % por Nequi o Bancolombia (te enviamos los datos por WhatsApp); si no puedes asistir, reagendamos. Avísanos cualquier cambio con <?= (int) config('app.booking.change_notice_days', 1) ?> día de anticipación.</p>
   </div>
 </section>
 

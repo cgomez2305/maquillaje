@@ -13,7 +13,7 @@ use App\Support\HtmlSanitizer;
 use App\Support\Schema;
 
 /**
- * Diario (blog) y guía gratuita para novias con doble opt-in (§7, §12.5).
+ * Diario (blog): índice de artículos publicados y página de cada artículo con su FAQ (§12.5).
  */
 final class DiarioController extends Controller
 {
@@ -105,28 +105,6 @@ final class DiarioController extends Controller
             'preload' => $post['cover'] ? ['key' => (string) $post['cover'], 'sizes' => '(max-width: 1320px) 100vw, 1240px'] : null,
             'waOrigin' => 'diario-' . substr((string) $post['slug'], 0, 40),
         ]);
-    }
-
-    /**
-     * Token de 43 caracteres [a-z0-9] (~222 bits). Solo minúsculas porque el Kernel redirige
-     * las URLs públicas con mayúsculas a su versión en minúscula.
-     */
-    private static function lowerToken(): string
-    {
-        $alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
-        $out = '';
-        while (strlen($out) < 43) {
-            foreach (str_split(random_bytes(64)) as $byte) {
-                $n = ord($byte);
-                if ($n < 252) { // 252 = 7 × 36: sin sesgo de módulo
-                    $out .= $alphabet[$n % 36];
-                    if (strlen($out) === 43) {
-                        break;
-                    }
-                }
-            }
-        }
-        return $out;
     }
 
     /** Reemplaza {{precio:codigo}} por el precio vigente. $html=false para texto plano. */
