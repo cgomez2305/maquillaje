@@ -11,7 +11,8 @@ return [
     'name' => 'Make Up by Fletcher',
     'short_name' => 'Fletcher',
     'env' => Env::get('APP_ENV', 'production'),
-    'debug' => filter_var(Env::get('APP_DEBUG', 'false'), FILTER_VALIDATE_BOOL),
+    // En producción el modo debug queda apagado aunque .env diga lo contrario: mostraría trazas y rutas internas
+    'debug' => Env::get('APP_ENV', 'production') !== 'production' && filter_var(Env::get('APP_DEBUG', 'false'), FILTER_VALIDATE_BOOL),
     'url' => rtrim((string) Env::get('APP_URL', 'https://maquillajebucaramanga.com'), '/'),
     'key' => Env::get('APP_KEY', ''),
     'timezone' => 'America/Bogota',

@@ -67,13 +67,24 @@ function csrf_field(): string
     return '<input type="hidden" name="_token" value="' . e(Csrf::token()) . '">';
 }
 
+/**
+ * Clave de 32 bytes derivada de APP_KEY (cifra los respaldos de cron/respaldo.php).
+ * Fuera de producción, sin APP_KEY se usa una clave de desarrollo; en producción falla en cerrado:
+ * una clave derivable de la ruta del proyecto dejaría los respaldos descifrables por cualquiera.
+ */
 function app_key(): string
 {
     static $key = null;
     if ($key === null) {
         $raw = (string) config('app.key');
         $decoded = base64_decode(str_starts_with($raw, 'base64:') ? substr($raw, 7) : $raw, true);
-        $key = ($decoded !== false && strlen($decoded) >= 32) ? substr($decoded, 0, 32) : hash('sha256', 'mubf-dev-key|' . BASE_PATH, true);
+        if ($decoded !== false && strlen($decoded) >= 32) {
+            $key = substr($decoded, 0, 32);
+        } elseif (config('app.env') === 'production') {
+            throw new RuntimeException('APP_KEY falta o no es válida (32 bytes en base64). Revisa .env.');
+        } else {
+            $key = hash('sha256', 'mubf-dev-key|' . BASE_PATH, true);
+        }
     }
     return $key;
 }
