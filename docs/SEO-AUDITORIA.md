@@ -394,7 +394,7 @@ Reglas para cada artículo:
 
 ---
 
-## 8. Estado de implementación (11-nov-2026, rama `claude/seo-auditoria-mubf`; **sin desplegar**)
+## 8. Estado de implementación (desplegado el 24-nov-2026)
 
 **Canibalización corregida (§3 y §4)**
 
@@ -412,13 +412,21 @@ Reglas para cada artículo:
 |---|---|---|
 | `/maquillaje-para-grados-bucaramanga` | Pack 1 · 200.000 (Pack 2 a domicilio 250.000) | Qué incluye, día/noche, toga, flash y calor, proceso, galería, acompañantes, temporada, 6 FAQ (Service + FAQPage) |
 | `/maquillaje-para-quinceaneras-bucaramanga` | Pack 3 · 600.000 | Qué incluye, enfoque «de su edad», proceso con prueba, familia, 6 FAQ (Service + FAQPage) |
-| `/maquillaje-a-domicilio-bucaramanga` | Pack 2 · 250.000 | Qué incluye, qué se necesita en casa, secciones `#bucaramanga`, `#floridablanca`, `#piedecuesta` y `#giron`, «no hacemos peinados», 6 FAQ con las PAA de precio |
+| `/maquillaje-a-domicilio-bucaramanga` | Pack 2 · 250.000 + domicilio por municipio (`app.booking.home_fees`) | Qué incluye, qué se necesita en casa, secciones `#bucaramanga`, `#floridablanca`, `#piedecuesta` y `#giron` con su tarifa, mapa interactivo de tarifas, «no hacemos peinados», 6 FAQ con las PAA de precio |
 
 Las tres comparten un solo controlador (`LandingController`) y una sola vista (`site/landing.php`) con la estética de Novias (`novias.css` + `landing.css`).
 
 **Pendiente**
 
 - Fotos reales de grados (con toga), de quinceañeras y de servicios a domicilio en Piedecuesta y Girón. Las landings usan fotos provisionales con `alt` honesto.
-- Desplegar los archivos y aplicar la migración 008 (`php cron/migrate.php`).
 - Página «Sobre María Paula» (necesita datos reales de trayectoria).
 - Google Business Profile y Search Console (§6.1 R10–R11 y §6.2).
+
+**Despliegue (24-nov-2026).** Primero se unió la rama ya desplegada (`claude/wizardly-faraday-rrkg2d`: dirección Calle 200 #12-290, domicilio cobrado aparte por municipio, fotos nuevas del estudio, endurecimiento), y las landings se ajustaron a ese modelo de tarifas. Se subieron 18 archivos por la API de Hostinger, comprobando antes que los 13 que ya existían en el servidor eran idénticos a la versión desplegada. Luego se limpió la caché y se aplicó la migración 008 con un cron de un solo uso, ya borrado.
+
+Verificado en vivo:
+- 17 rutas en 200 y sitemap con 13 URL.
+- Las 18 URL internas enlazadas responden 200.
+- Canónicas y H1 correctos; Service y FAQPage en las 3 landings.
+- El artículo ya enlaza con las anclas nuevas.
+- Sin errores de consola ni scroll horizontal a 390 px; el mapa de domicilio carga.
