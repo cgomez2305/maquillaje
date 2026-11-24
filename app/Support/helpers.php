@@ -67,13 +67,24 @@ function csrf_field(): string
     return '<input type="hidden" name="_token" value="' . e(Csrf::token()) . '">';
 }
 
+/**
+ * Clave de 32 bytes derivada de APP_KEY (cifra los respaldos de cron/respaldo.php).
+ * Fuera de producción, sin APP_KEY se usa una clave de desarrollo; en producción falla en cerrado:
+ * una clave derivable de la ruta del proyecto dejaría los respaldos descifrables por cualquiera.
+ */
 function app_key(): string
 {
     static $key = null;
     if ($key === null) {
         $raw = (string) config('app.key');
         $decoded = base64_decode(str_starts_with($raw, 'base64:') ? substr($raw, 7) : $raw, true);
-        $key = ($decoded !== false && strlen($decoded) >= 32) ? substr($decoded, 0, 32) : hash('sha256', 'mubf-dev-key|' . BASE_PATH, true);
+        if ($decoded !== false && strlen($decoded) >= 32) {
+            $key = substr($decoded, 0, 32);
+        } elseif (config('app.env') === 'production') {
+            throw new RuntimeException('APP_KEY falta o no es válida (32 bytes en base64). Revisa .env.');
+        } else {
+            $key = hash('sha256', 'mubf-dev-key|' . BASE_PATH, true);
+        }
     }
     return $key;
 }
@@ -85,27 +96,6 @@ function phone_display(string $e164): string
         return "+57 {$m[1]} {$m[2]} {$m[3]}";
     }
     return $e164;
-}
-
-/** Enmascarado para el socio: «+57 300 ••• 4412» */
-function mask_phone(?string $e164): string
-{
-    if (!$e164) {
-        return '—';
-    }
-    if (preg_match('/^\+57(\d{3})\d{3}(\d{4})$/', $e164, $m)) {
-        return "+57 {$m[1]} ••• {$m[2]}";
-    }
-    return substr($e164, 0, 4) . ' ••• ' . substr($e164, -4);
-}
-
-function mask_email(?string $email): string
-{
-    if (!$email || !str_contains($email, '@')) {
-        return '—';
-    }
-    [$user, $domain] = explode('@', $email, 2);
-    return mb_substr($user, 0, 1) . '•••@' . $domain;
 }
 
 /** Fecha/hora UTC de la BD → DateTimeImmutable en Bogotá. */
@@ -229,6 +219,7 @@ function icon(string $name, string $class = 'ic'): string
         // Globo de conversación con auricular: lectura inequívoca de WhatsApp a 18–24 px
         'whatsapp' => ['0 0 24 24', '<path d="M7.9 20A9 9 0 1 0 4 16.1L2.6 21.4z"/><path fill="currentColor" stroke="none" transform="translate(7.3 7.3) scale(.39)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>', '1.5'],
         'check' => ['0 0 18 18', '<circle cx="9" cy="9" r="8.4"/><path d="M5.5 9.2l2.3 2.3 4.7-4.9"/>', '1.1'],
+        'heart' => ['0 0 24 24', '<path fill="currentColor" stroke="none" d="M12 20.6s-7.6-4.6-9.4-9.3C1.4 8.1 3.4 4.6 6.9 4.6c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.3 6.7-1.8 4.7-9.4 9.3-9.4 9.3z"/>', '0'],
         'pin' => ['0 0 24 24', '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', '1.4'],
         'mail' => ['0 0 24 24', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>', '1.4'],
         'clock' => ['0 0 24 24', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '1.4'],

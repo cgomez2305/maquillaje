@@ -17,6 +17,8 @@
 .lp-zone p { font-size: 15px; line-height: 1.65; color: var(--texto-tarjeta); }
 .lp-zone:target .lp-zone-t { color: var(--terracota); }
 
+.lp-map { margin-top: 56px; }
+
 .lp-related { display: flex; flex-direction: column; gap: 14px; }
 
 @media (max-width: 960px) {

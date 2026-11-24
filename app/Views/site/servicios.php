@@ -8,7 +8,7 @@ $check = '<svg class="ck" viewBox="0 0 18 18" fill="none" stroke="currentColor" 
 $cards = [
     'pack1' => ['label' => 'Servicio base', 'title' => 'Maquillaje social', 'note' => 'Grados, cenas, sesiones de fotos e invitadas de boda. En el estudio de Floridablanca.', 'cta' => 'Reservar Pack 1', 'href' => '/reservar?servicio=pack1', 'wa' => 'social',
         'links' => [['/maquillaje-para-grados-bucaramanga', 'Maquillaje para grados']],
-        'pills' => ['Asesoría previa', 'Maquillaje social', 'Pestañas incluidas'], 'photo' => 'fotos/social-cumple-pastel', 'alt' => 'Clienta con maquillaje social de ojos dorados sonriendo con su torta de cumpleaños'],
+        'pills' => ['Asesoría previa', 'Maquillaje social', 'Pestañas incluidas'], 'photo' => 'fotos/estudio-vestido-azul-sonrisa', 'alt' => 'Clienta con vestido azul bordado, ojos ahumados en tonos cálidos y pestañas, sonriendo en el estudio'],
     'pack2' => ['label' => 'Full experience · A domicilio', 'title' => 'Full experience a domicilio', 'note' => 'Una sesión premium en la comodidad de tu casa, con música relajante y ventilador de mano para que estés fresca.', 'cta' => 'Reservar Pack 2', 'href' => '/reservar?servicio=pack2', 'wa' => 'domicilio',
         'links' => [['/maquillaje-a-domicilio-bucaramanga', 'Maquillaje a domicilio: zonas y cómo funciona']],
         'pills' => ['Skin care y masaje', 'Silla y luz de estudio', 'Pestañas incluidas', 'Kit de retoque'], 'photo' => 'fotos/proceso-domicilio', 'alt' => 'Maquilladora aplicando rubor a una novia en bata en su casa'],
@@ -84,7 +84,7 @@ $rows = [
       </div>
     </article>
     <?php endforeach; ?>
-    <p class="sv-policy">Agenda con mínimo 2 días de anticipación. La fecha se separa con un abono del 50 % por Nequi o Bancolombia (te enviamos los datos por WhatsApp); si no puedes asistir, reagendamos. Avísanos cualquier cambio con 1 día de anticipación.</p>
+    <p class="sv-policy">Agenda con mínimo <?= (int) config('app.booking.min_days_ahead', 2) ?> días de anticipación. La fecha se separa con un abono del <?= (int) config('app.booking.deposit_percent', 50) ?> % por Nequi o Bancolombia (te enviamos los datos por WhatsApp); si no puedes asistir, reagendamos. Avísanos cualquier cambio con <?= (int) config('app.booking.change_notice_days', 1) ?> día de anticipación.</p>
   </div>
 </section>
 
@@ -124,7 +124,7 @@ $rows = [
 
 <section class="bg-arena sec" id="grados">
   <div class="wrap g2">
-    <div class="ph px ar-45 m-43 arch-soft op-top"><?= img('fotos/social-cumple-beso', 'Clienta con maquillaje social de ojos ahumados dorados soplando un beso junto a su torta', ['sizes' => '(max-width: 960px) 100vw, 620px', 'class' => 'fill']) ?></div>
+    <div class="ph px ar-45 m-43 arch-soft op-top"><?= img('fotos/estudio-rizos-sonrisa', 'Clienta de cabello rizado con maquillaje social de piel luminosa y labio rosado, sonriendo en el estudio', ['sizes' => '(max-width: 960px) 100vw, 620px', 'class' => 'fill']) ?></div>
     <div class="stack gap-32">
       <h2 class="d d-l">Maquillaje<br>para grados.</h2>
       <p class="body-l mw-460">Un look que se vea bien con toga, con flash y en la foto familiar, con el Pack 1 por <?= e(money($packs['pack1']['price'])) ?>. En noviembre y diciembre la agenda se llena rápido.</p>
@@ -137,22 +137,17 @@ $rows = [
 </section>
 
 <section class="wrap sec" id="domicilio">
-  <div class="g2 sv-home">
-    <div class="stack gap-32">
-      <h2 class="d d-l">Llevamos<br>la luz contigo.</h2>
-      <p class="body-l mw-480">Silla profesional, luz de estudio y skin care en tu casa, tu hotel o el lugar del evento en Bucaramanga, Floridablanca, Piedecuesta y Girón.</p>
-      <ul class="sv-zones" aria-label="Zonas a domicilio">
-        <?php foreach (config('app.business.area_served') as $zone): ?>
-        <li><?= e($zone) ?></li>
-        <?php endforeach; ?>
-      </ul>
+  <div class="sv-home">
+    <h2 class="d d-l">Llevamos<br>la luz contigo.</h2>
+    <div class="stack gap-24">
+      <p class="body-l mw-480">Silla profesional, luz de estudio y skin care en tu casa, tu hotel o el lugar del evento. El domicilio se suma al servicio según el municipio; en el estudio de Floridablanca no tiene costo.</p>
       <div class="wrap-row">
         <a class="btn" href="/maquillaje-a-domicilio-bucaramanga">Ver maquillaje a domicilio <?= icon('arrow', 'arr') ?></a>
         <a class="btn ghost" href="<?= e(wa_href('servicios-domicilio', 'domicilio')) ?>" rel="nofollow">Pedir por WhatsApp</a>
       </div>
     </div>
-    <div class="ph px ar-34 m-43 op-left"><?= img('fotos/proceso-domicilio-h', 'Maquilladora aplicando rubor a una novia en bata en su casa, junto al vestido colgado', ['sizes' => '(max-width: 960px) 100vw, 560px', 'class' => 'fill']) ?></div>
   </div>
+  <?= App\View::partial('partials/domicilio-mapa', []) ?>
 </section>
 
 <section class="wrap sec-b">

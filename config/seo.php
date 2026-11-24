@@ -39,7 +39,7 @@ return [
     'domicilio' => [
         'path' => '/maquillaje-a-domicilio-bucaramanga',
         'title' => 'Maquillaje a domicilio en Bucaramanga · Fletcher',
-        'description' => 'Maquillaje a domicilio en Bucaramanga, Floridablanca, Piedecuesta y Girón: silla y luz de estudio, skin care y pestañas en tu casa. 250.000 COP.',
+        'description' => 'Maquillaje a domicilio en Bucaramanga, Floridablanca, Piedecuesta y Girón: silla y luz de estudio, skin care y pestañas. Tarifas por municipio.',
         'crumb' => 'A domicilio',
     ],
     'cursos' => [
@@ -57,7 +57,7 @@ return [
     'estudio' => [
         'path' => '/estudio-maquillaje-floridablanca',
         'title' => 'Maquilladora en Floridablanca · Estudio Fletcher',
-        'description' => 'Estudio de maquillaje en Floridablanca (Carrera 29 #158-08), con cita previa. Luz de estudio, prueba de novia y cursos. Domicilio en el área metropolitana.',
+        'description' => 'Estudio de maquillaje en Floridablanca (Calle 200 #12-290), con cita previa. Luz de estudio, prueba de novia y cursos. Domicilio en el área metropolitana.',
         'crumb' => 'Estudio y contacto',
     ],
     'tienda' => [

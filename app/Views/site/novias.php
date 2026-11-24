@@ -101,7 +101,7 @@
     <ol class="deck">
       <?php
       $steps = [
-          ['01', 'Separas tu fecha', 'Nos escribes por WhatsApp con la fecha, la hora y el lugar. La fecha queda reservada con un abono del 50 %.', 'fotos/novia-puerta-vestido', 'Novia en bata con tiara frente a su vestido colgado en la puerta'],
+          ['01', 'Separas tu fecha', 'Nos escribes por WhatsApp con la fecha, la hora y el lugar. La fecha queda reservada con un abono del ' . (int) config('app.booking.deposit_percent', 50) . ' %.', 'fotos/novia-puerta-vestido', 'Novia en bata con tiara frente a su vestido colgado en la puerta'],
           ['02', 'Prueba en el estudio', 'Analizamos tus rasgos, tu vestido y las fotos que sueñas. Probamos y ajustamos hasta que te veas tú.', 'fotos/proceso-brocha-bn', 'María Paula Fletcher maquillando a una novia durante la prueba'],
           ['03', 'Eliges tu look', 'Te presentamos dos propuestas y eliges con tiempo, sin presión.', 'fotos/novia-labios-espejo', 'Novia sonriendo frente al espejo mientras le aplican el labial'],
           ['04', 'El gran día', 'Skin care, maquillaje con luz de estudio, extra fijación y el video reel de tu preparación.', 'fotos/novia-pareja', 'Novia con tiara recibiendo un beso del novio durante la recepción'],

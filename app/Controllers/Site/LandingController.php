@@ -26,7 +26,7 @@ final class LandingController extends Controller
             ['q' => '¿Cuándo se hace la prueba?', 'a' => 'Unos días antes de la fiesta, en el estudio de Floridablanca. La quinceañera puede venir con su mamá: ahí vemos las dos propuestas con el vestido en mente y elegimos juntas.'],
             ['q' => '¿El maquillaje la hace ver mayor?', 'a' => 'No es la idea. Trabajamos piel fresca, color suave y pestañas que abren la mirada sin endurecerla. Si ella quiere algo más intenso para la noche, lo probamos en una de las dos propuestas.'],
             ['q' => '¿Hacen también el peinado?', 'a' => 'No, solo maquillaje. Si tienes estilista para el peinado, coordinamos con ella el orden y la hora para que todo esté listo a tiempo.'],
-            ['q' => '¿Pueden maquillar a la mamá y a las amigas?', 'a' => 'Sí. La mamá, las hermanas y las amigas pueden agendar el Pack 1 (' . money($packs['pack1']['price']) . ') o el Pack 2 a domicilio (' . money($packs['pack2']['price']) . ') el mismo día.'],
+            ['q' => '¿Pueden maquillar a la mamá y a las amigas?', 'a' => 'Sí. La mamá, las hermanas y las amigas pueden agendar el Pack 1 (' . money($packs['pack1']['price']) . ') o el Pack 2 a domicilio (' . money($packs['pack2']['price']) . ', más el domicilio según el municipio) el mismo día.'],
             ['q' => '¿Con cuánta anticipación debo reservar?', 'a' => 'El mínimo es de 2 días, pero para unos quince conviene separar la fecha en cuanto la tengas, porque la prueba previa también necesita espacio en la agenda. La fecha se separa con un abono del 50 %.'],
         ];
 
@@ -66,11 +66,11 @@ final class LandingController extends Controller
             ],
             'family' => ['id' => 'familia', 'title' => 'Mamá, hermanas<br>y amigas.', 'text' => 'Agenda a quien la acompaña el mismo día y mantén un solo estilo en todas las fotos de la fiesta.', 'photo' => ['fotos/novia-madre', 'Madre e hija abrazadas en batas de seda durante la preparación']],
             'gallery' => [
-                ['fotos/catalogo-modelo-hero', 'Modelo con piel luminosa entre flores'],
-                ['fotos/ig-maquillaje-social', 'Maquillaje social con piel luminosa y ojo ahumado suave'],
-                ['fotos/social-cumple-globos', 'Clienta con vestido verde, globos dorados y maquillaje social'],
+                ['fotos/estudio-natural-sonrisa', 'Clienta con maquillaje natural de piel luminosa y ojos definidos, sonriendo'],
+                ['fotos/estudio-bata-rosa', 'Clienta en bata de seda rosa con ondas suaves y maquillaje luminoso antes de su evento'],
+                ['fotos/estudio-ondas-vino-ojos', 'Clienta de perfil con los ojos cerrados, sombras doradas suaves y pestañas'],
+                ['fotos/estudio-chaqueta-negra', 'Clienta con maquillaje de ojos rosados y labio en tono piel'],
                 ['fotos/proceso-labios-detalle', 'Detalle de labios con brillo y pincel de labial'],
-                ['fotos/social-cumple-bengala', 'Clienta sonriendo con una torta y una bengala encendida'],
                 ['fotos/catalogo-ojo-detalle', 'Detalle de ojo maquillado con sombras cálidas y delineado'],
             ],
             'galleryTitle' => 'Detalles que se ven en foto.',
@@ -94,7 +94,7 @@ final class LandingController extends Controller
         $path = '/maquillaje-para-grados-bucaramanga';
         $firstSlot = (string) (config('app.booking.slots')[0] ?? '05:00');
         $faq = [
-            ['q' => '¿Cuánto cuesta el maquillaje para grado?', 'a' => 'En el estudio de Floridablanca es el Pack 1: ' . money($p['price']) . ', con asesoría previa, maquillaje social y pestañas postizas. Si prefieres que vayamos a tu casa, el Pack 2 a domicilio cuesta ' . money($packs['pack2']['price']) . ' e incluye skin care, silla y luz de estudio y kit de retoque.'],
+            ['q' => '¿Cuánto cuesta el maquillaje para grado?', 'a' => 'En el estudio de Floridablanca es el Pack 1: ' . money($p['price']) . ', con asesoría previa, maquillaje social y pestañas postizas. Si prefieres que vayamos a tu casa, el Pack 2 a domicilio cuesta ' . money($packs['pack2']['price']) . ' más el domicilio según el municipio (' . self::fees() . ') e incluye skin care, silla y luz de estudio y kit de retoque.'],
             ['q' => '¿A qué hora me pueden maquillar?', 'a' => 'Agendamos desde las ' . $firstSlot . ' para ceremonias de la mañana. Cuéntanos la hora del grado y el lugar, y te proponemos la hora de inicio.'],
             ['q' => '¿Con cuánta anticipación debo reservar?', 'a' => 'El mínimo es de 2 días, pero en noviembre y diciembre la agenda se llena por la temporada de grados. Separa tu fecha apenas sepas la hora de la ceremonia: queda reservada con un abono del 50 %.'],
             ['q' => '¿Sirve para grado de colegio y de universidad?', 'a' => 'Sí. Ajustamos la intensidad al tipo de ceremonia y a tu edad: más natural para grados de colegio y de día, y con más definición para ceremonias de noche o fiestas después del grado.'],
@@ -110,7 +110,7 @@ final class LandingController extends Controller
             'display' => 'Tu foto con toga,<br>impecable.',
             'lead' => 'Maquillaje para grado de colegio o universidad: natural, fotogénico y hecho para aguantar la ceremonia, el flash y el calor de la celebración. En el estudio de Floridablanca o a domicilio.',
             'priceNote' => 'COP · Pack 1 con pestañas',
-            'priceAlt' => ['/maquillaje-a-domicilio-bucaramanga', 'A domicilio con skin care: ' . money($packs['pack2']['price'])],
+            'priceAlt' => ['/maquillaje-a-domicilio-bucaramanga', 'En el estudio sin costo de domicilio · ver tarifas a domicilio'],
             'cover' => ['fotos/proceso-estudio-espejo', 'Maquilladora preparando a una clienta frente al espejo con luces doradas'],
             'incTitle' => 'Lo que incluye<br>el Pack 1.',
             'incText' => 'Un servicio pensado para el día del grado: entras con la piel limpia y sales lista para la ceremonia, las fotos familiares y la celebración.',
@@ -118,12 +118,12 @@ final class LandingController extends Controller
                 ['01', 'Asesoría previa', 'Analizamos tus rasgos, el color de la toga y la hora de la ceremonia antes de empezar.'],
                 ['02', 'Maquillaje social', 'Piel satinada, mirada definida y labio que dura, con tonos que no se lavan con el flash.'],
                 ['03', 'Pestañas postizas', 'Incluidas, de un solo uso, elegidas para que se vean naturales en foto.'],
-                ['04', 'En estudio o en casa', 'En el estudio de Floridablanca o, con el Pack 2, en tu casa con silla y luz de estudio.'],
+                ['04', 'En estudio o en casa', 'En el estudio de Floridablanca sin costo adicional o, con el Pack 2, en tu casa con silla y luz de estudio.'],
             ],
             'reserveHref' => '/reservar?servicio=pack1',
             'guideTitle' => 'Pensado para<br>el día del grado.',
             'guideText' => 'Un grado tiene sus propias condiciones: toga oscura, birrete, fotos con flash en auditorio y, casi siempre, calor. El maquillaje se ajusta a eso.',
-            'guidePhoto' => ['fotos/ig-maquillaje-social', 'Clienta sonriendo con maquillaje social de piel luminosa y ojo ahumado suave'],
+            'guidePhoto' => ['fotos/estudio-rizos-sonrisa', 'Clienta de cabello rizado con maquillaje social de piel luminosa y labio rosado, sonriendo en el estudio'],
             'guide' => [
                 ['De día o de noche', 'Para la mañana, piel luminosa y tonos cálidos. Para la noche o la fiesta, ojo más intenso y labio más definido.'],
                 ['Toga y birrete', 'El birrete enmarca la frente y la toga oscura apaga el rostro: cejas definidas y un toque de color en mejillas y labios.'],
@@ -138,14 +138,14 @@ final class LandingController extends Controller
             ],
             'family' => ['id' => 'familia', 'title' => 'Mamá, amigas<br>y compañeras.', 'text' => 'Si se gradúan varias o tu mamá también quiere maquillarse, agéndenlas el mismo día. Cada persona elige su pack.', 'photo' => ['fotos/catalogo-brindis-estudio', 'Clienta y maquilladora brindando en el estudio de Floridablanca']],
             'gallery' => [
-                ['fotos/social-cumple-pastel', 'Clienta con maquillaje social de ojos dorados y pestañas'],
-                ['fotos/social-cumple-beso', 'Clienta con ojos ahumados dorados soplando un beso'],
-                ['fotos/ig-maquillaje-social', 'Maquillaje social con piel luminosa y ojo ahumado suave'],
-                ['fotos/social-cumple-globos', 'Clienta con vestido verde, globos dorados y maquillaje social'],
-                ['fotos/social-cumple-bengala', 'Clienta sonriendo con una torta y una bengala encendida'],
-                ['fotos/proceso-labios-detalle', 'Detalle de labios con brillo y pincel de labial'],
+                ['fotos/estudio-vestido-azul-sonrisa', 'Clienta con vestido azul bordado, ojos ahumados en tonos cálidos y pestañas, sonriendo en el estudio'],
+                ['fotos/estudio-delineado-negro', 'Clienta con delineado negro alargado, cejas definidas y labio nude frente al espejo del estudio'],
+                ['fotos/estudio-sonrisa-dorada', 'Clienta sonriendo con maquillaje social de ojos dorados y collar fino'],
+                ['fotos/estudio-ondas-vino', 'Clienta con ondas suaves, vestido vino y piel satinada con labio coral'],
+                ['fotos/estudio-natural-sonrisa', 'Clienta con maquillaje natural de piel luminosa y ojos definidos'],
+                ['fotos/estudio-vestido-azul-ojos', 'Clienta con los ojos cerrados que muestran sombras ahumadas en tonos cobre y delineado'],
             ],
-            'galleryTitle' => 'Maquillaje social, en piel real.',
+            'galleryTitle' => 'Así salen del espejo.',
             'band' => ['Temporada de grados', 'Noviembre y diciembre son los meses más pedidos. Separa tu fecha apenas tengas la hora de la ceremonia.'],
             'faq' => $faq,
             'faqTitle' => 'Antes de<br>tu grado.',
@@ -165,9 +165,9 @@ final class LandingController extends Controller
         $p = $packs['pack2'];
         $path = '/maquillaje-a-domicilio-bucaramanga';
         $faq = [
-            ['q' => '¿Cuánto cobra una maquilladora a domicilio?', 'a' => 'Nuestro servicio a domicilio es el Pack 2: ' . money($p['price']) . ' por persona en Bucaramanga, Floridablanca, Piedecuesta y Girón. Incluye asesoría, skin care con mascarilla y masaje, maquillaje en silla profesional con luz de estudio, pestañas y kit de retoque.'],
-            ['q' => '¿Cuánto cuesta un maquillaje sencillo?', 'a' => 'El maquillaje social en el estudio de Floridablanca (Pack 1) cuesta ' . money($packs['pack1']['price']) . ', con asesoría y pestañas incluidas.'],
-            ['q' => '¿Van fuera del área metropolitana?', 'a' => 'Sí, con cotización previa. Los servicios fuera de Bucaramanga, Floridablanca, Piedecuesta y Girón, o en horarios especiales, se cotizan por WhatsApp según la distancia y la hora.'],
+            ['q' => '¿Cuánto cobra una maquilladora a domicilio?', 'a' => 'El Pack 2 cuesta ' . money($p['price']) . ' por persona, más el domicilio según el municipio: ' . self::fees() . '. Incluye asesoría, skin care con mascarilla y masaje, maquillaje en silla profesional con luz de estudio, pestañas y kit de retoque.'],
+            ['q' => '¿Cuánto cuesta un maquillaje sencillo?', 'a' => 'El maquillaje social en el estudio de Floridablanca (Pack 1) cuesta ' . money($packs['pack1']['price']) . ', con asesoría y pestañas incluidas. En el estudio no hay costo de domicilio.'],
+            ['q' => '¿Van a fincas o fuera del área metropolitana?', 'a' => 'Sí, con cotización previa. Las áreas rurales, las fincas y los lugares fuera de Bucaramanga, Floridablanca, Piedecuesta y Girón se acuerdan por WhatsApp según la distancia y la hora. Las tarifas por municipio son de referencia y pueden cambiar según la ubicación exacta.'],
             ['q' => '¿Qué necesito tener listo en casa?', 'a' => 'Un espacio con buena luz, una mesa y un tomacorriente cerca. Nosotras llevamos la silla, la luz de estudio y todo el kit.'],
             ['q' => '¿Pueden maquillar a varias personas en la misma casa?', 'a' => 'Sí. Cada persona agenda su pack y organizamos los turnos según la hora del evento. Ármalo todo en una sola solicitud.'],
             ['q' => '¿Hacen peinados?', 'a' => 'No, solo maquillaje. Si tu evento lo necesita, coordina con tu estilista el orden y la hora: te ayudamos a cuadrar los tiempos.'],
@@ -180,7 +180,7 @@ final class LandingController extends Controller
             'h1' => 'Maquillaje a domicilio en Bucaramanga',
             'display' => 'El estudio<br>va a tu casa.',
             'lead' => 'Silla profesional, luz de estudio y skin care en tu casa, tu hotel o el lugar del evento. Atendemos Bucaramanga, Floridablanca, Piedecuesta y Girón.',
-            'priceNote' => 'COP · Pack 2 full experience',
+            'priceNote' => 'COP · Pack 2 + domicilio desde ' . self::fee('Floridablanca'),
             'priceAlt' => ['/maquillaje-de-novia-bucaramanga', 'Novias con prueba previa: ' . money($packs['pack3']['price'])],
             'cover' => ['fotos/proceso-domicilio-h', 'Maquilladora aplicando rubor a una novia en bata en su casa, junto al vestido colgado'],
             'incTitle' => 'Lo que incluye<br>el Pack 2.',
@@ -208,10 +208,10 @@ final class LandingController extends Controller
                 ['04', 'Lista para salir', 'Skin care, maquillaje y pestañas, y te dejamos el kit de retoque para el resto del día.'],
             ],
             'zones' => [
-                ['bucaramanga', 'Bucaramanga', 'En tu casa, apartamento u hotel, en cualquier barrio de la ciudad. Es el servicio más pedido para novias que se arreglan en casa y para grados y eventos de noche.'],
-                ['floridablanca', 'Floridablanca', 'Aquí está el estudio (Carrera 29 #158-08). Puedes elegir entre venir al estudio con el Pack 1 o que vayamos a tu casa con el Pack 2.'],
-                ['piedecuesta', 'Piedecuesta', 'Incluida en el área de servicio, con el mismo precio cerrado del Pack 2, para casas, conjuntos y salones de eventos. Si la ceremonia es temprano, agenda con tiempo para cuadrar la hora de inicio.'],
-                ['giron', 'Girón', 'Incluida en el área de servicio, con el mismo precio cerrado del Pack 2, para casas, hoteles y salones. Las fincas o lugares fuera del área metropolitana se cotizan por WhatsApp según la distancia.'],
+                ['bucaramanga', 'Bucaramanga', 'Domicilio de ' . self::fee('Bucaramanga') . ' en zona urbana, adicional al servicio. En tu casa, apartamento u hotel, en cualquier barrio de la ciudad.'],
+                ['floridablanca', 'Floridablanca', 'Domicilio de ' . self::fee('Floridablanca') . ' en zona urbana. Aquí está el estudio (' . config('app.business.address') . '): si vienes, no hay costo de domicilio.'],
+                ['piedecuesta', 'Piedecuesta', 'Domicilio de ' . self::fee('Piedecuesta') . ' en zona urbana, para casas, conjuntos y salones de eventos. Si la ceremonia es temprano, agenda con tiempo para cuadrar la hora de inicio.'],
+                ['giron', 'Girón', 'Domicilio de ' . self::fee('Girón') . ' en zona urbana, para casas, hoteles y salones. Las fincas y áreas rurales se acuerdan por WhatsApp según la distancia.'],
             ],
             'family' => ['id' => 'grupo', 'title' => 'Varias personas,<br>una sola casa.', 'text' => 'La novia, la mamá y las damas, o la quinceañera y su familia: organizamos los turnos para que todas estén listas a la hora.', 'photo' => ['fotos/novia-madre', 'Novia y su mamá abrazadas en batas de seda durante la preparación en casa']],
             'gallery' => [
@@ -237,6 +237,19 @@ final class LandingController extends Controller
         ]);
     }
 
+    /** Tarifas de domicilio en texto («Floridablanca 25.000 COP, Bucaramanga 30.000 COP, …»), de config/app.php. */
+    private static function fees(): string
+    {
+        $fees = (array) config('app.booking.home_fees');
+        asort($fees);
+        return implode(', ', array_map(static fn(string $t, int $v): string => $t . ' ' . money($v), array_keys($fees), $fees));
+    }
+
+    private static function fee(string $town): string
+    {
+        return money((int) ((array) config('app.booking.home_fees'))[$town]);
+    }
+
     /** @param array<string,mixed> $d */
     private function landing(string $seoKey, string $path, array $d): Response
     {
@@ -245,7 +258,8 @@ final class LandingController extends Controller
         return $this->page($seoKey, 'site/landing', [
             'packs' => Catalog::packs(),
             'path' => $path,
-            'css' => ['pages/novias.css', 'pages/landing.css'],
+            'css' => !empty($d['zones']) ? ['pages/novias.css', 'pages/landing.css', 'pages/mapa.css'] : ['pages/novias.css', 'pages/landing.css'],
+            'js' => !empty($d['zones']) ? ['mapa.js'] : [],
             'preload' => ['key' => $d['cover'][0], 'sizes' => '100vw'],
             'schema' => [$service, Schema::faq($d['faq'])],
             'waOrigin' => $d['origin'],

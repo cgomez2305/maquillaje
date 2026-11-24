@@ -86,7 +86,7 @@ $wa = static fn(string $where): string => wa_href($origin . '-' . $where, $topic
   <div class="wrap">
     <div class="stack gap-18 lp-zones-head">
       <h2 class="d d-l" id="lp-zonas-t">Dónde te<br>maquillamos.</h2>
-      <p class="body-l mw-480">El Pack 2 tiene el mismo precio en las cuatro ciudades del área metropolitana.</p>
+      <p class="body-l mw-480">El domicilio se suma al valor del servicio según el municipio. En el estudio de Floridablanca no tiene costo.</p>
     </div>
     <div class="g4 lp-zones">
       <?php foreach ($zones as [$id, $name, $text]): ?>
@@ -96,6 +96,7 @@ $wa = static fn(string $where): string => wa_href($origin . '-' . $where, $topic
       </article>
       <?php endforeach; ?>
     </div>
+    <div class="lp-map"><?= App\View::partial('partials/domicilio-mapa', ['origin' => $origin]) ?></div>
   </div>
 </section>
 <?php endif; ?>
