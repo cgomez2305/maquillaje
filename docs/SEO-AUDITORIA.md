@@ -465,3 +465,10 @@ Las 3 landings del 24-nov aún no aparecen en estos datos: pedir su indexación 
   - Página «Sobre María Paula» (faltan datos reales).
   - Corregir la ficha de Google: categoría «Maquillador/a» y sitio web.
   - Revisar en hPanel por qué el CDN responde 429 a GPTBot y 403 a Bingbot y Applebot cuando se imitan sus user agents.
+
+**Artículo de precio de novia: rangos en Colombia (2-dic-2026).** Migración 009 aplicada (cron de un solo uso, ya borrado). Responde a la consulta «cuanto vale un maquillaje de novia en colombia» (posición 25,8 en Search Console) y añade:
+- Una sección H2 con una tabla por ciudad: Medellín, Sabaneta, Bucaramanga, Bogotá y Cali.
+- El resumen de rangos: sin prueba previa, 150.000–350.000 COP; con prueba previa, 300.000–900.000 COP.
+- Una pregunta frecuente nueva y la description actualizada.
+
+Fuentes públicas consultadas ese día: guía de Gestabiz (Medellín, junio de 2026), tarifas de Freya Vega (Sabaneta) y listados de AgendaPro. **Revisar los rangos cada año.**
