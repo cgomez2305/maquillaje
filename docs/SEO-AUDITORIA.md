@@ -430,3 +430,38 @@ Verificado en vivo:
 - Canónicas y H1 correctos; Service y FAQPage en las 3 landings.
 - El artículo ya enlaza con las anclas nuevas.
 - Sin errores de consola ni scroll horizontal a 390 px; el mapa de domicilio carga.
+
+---
+
+## 9. Primer informe de Search Console (28 días al 29-nov-2026) y GEO
+
+**Totales:** 3 clics, 219 impresiones, CTR del 1,4 % y posición media de 13,9. La posición mejora: de 17,5 en la primera semana con datos a 10,9 en la última, con unas 11 impresiones diarias. El 70 % de las impresiones son en móvil, pero los 3 clics llegaron desde ordenador.
+
+| Página | Impresiones | Posición | Lectura |
+|---|---|---|---|
+| `/cursos-de-maquillaje-bucaramanga` | 88 | 10,1 | Es la que más se muestra («academia de maquillaje bucaramanga» en la posición 8,7). Su CTR es del 1 %, así que el 2-dic se añadieron los precios a la description. |
+| `/diario/precio-maquillaje-de-novia-bucaramanga` | 63 | 15,3 | Por encima de Novias: es el residuo de C1, ya corregido el 24-nov. Vigilar que Novias tome las consultas transaccionales. |
+| `/precios-maquillaje-bucaramanga` | 30 | 12,7 | 1 clic. |
+| `/estudio-maquillaje-floridablanca` | 27 | 8,3 | «maquillaje floridablanca» en la posición 10,5. |
+| `/maquillaje-de-novia-bucaramanga` | 26 | 31,3 | Lejos: necesita el refuerzo de enlaces del 24-nov y tiempo. |
+| `/` | 18 | 10,7 | 1 clic con «maquillaje bucaramanga» (posición 38,5). |
+
+**Consultas a vigilar:**
+- «belleza novias bucaramanga»: 58 impresiones en la posición 20,7.
+- «cuanto vale un maquillaje de novia en colombia»: 9 impresiones en la posición 25,8. El artículo podría añadir un apartado de rangos en Colombia.
+- «academia de maquillaje bucaramanga»: 11 impresiones en la posición 8,7.
+
+Las 3 landings del 24-nov aún no aparecen en estos datos: pedir su indexación en Search Console.
+
+**GEO (2-dic-2026):**
+- `/llms.txt` dinámico con los servicios, precios, tarifas de domicilio, cursos, reglas de reserva, páginas y guías.
+- En el JSON-LD de BeautySalon:
+  - `hasMap` y `sameAs` apuntan a la ficha de Google (`cid=4101305735757453095`).
+  - `OfferCatalog` con los 3 packs y los 2 cursos.
+  - La fundadora tiene `jobTitle` y `knowsAbout`.
+- Las coordenadas del mapa de domicilio son aproximadas, así que no se publican como `geo`: se usará la ubicación de la ficha de Google.
+- El horario no está confirmado y por eso no se publica.
+- Pendiente:
+  - Página «Sobre María Paula» (faltan datos reales).
+  - Corregir la ficha de Google: categoría «Maquillador/a» y sitio web.
+  - Revisar en hPanel por qué el CDN responde 429 a GPTBot y 403 a Bingbot y Applebot cuando se imitan sus user agents.
