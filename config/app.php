@@ -36,6 +36,8 @@ return [
         'instagram' => 'https://www.instagram.com/makeupbyfletcher/',
         'tiktok' => 'https://www.tiktok.com/@makeupbyfletcher',
         'facebook' => 'https://www.facebook.com/makeupbyfletcher',
+        // Ficha de Google Business Profile (cid visto en el panel de conocimiento de Google, 24 nov 2026)
+        'gbp_url' => 'https://www.google.com/maps?cid=4101305735757453095',
         'google_review_url' => '[Enlace de reseña de Google Business Profile]',
         'maps_url' => 'https://www.google.com/maps/search/?api=1&query=Calle+200+%2312-290+Floridablanca+Santander',
         'hours_text' => 'Solo con cita previa',

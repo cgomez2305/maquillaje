@@ -45,7 +45,7 @@ return [
     'cursos' => [
         'path' => '/cursos-de-maquillaje-bucaramanga',
         'title' => 'Cursos de maquillaje en Bucaramanga · Make Up by Fletcher',
-        'description' => 'Cursos de maquillaje en Bucaramanga y Floridablanca: automaquillaje en 5 módulos y maquillaje profesional en 7 módulos. Inscríbete por WhatsApp.',
+        'description' => 'Cursos de maquillaje en Bucaramanga: automaquillaje (5 módulos, 400.000 COP) y maquillaje profesional (7 módulos, 1.500.000 COP). Clases en Floridablanca.',
         'crumb' => 'Cursos',
     ],
     'portafolio' => [

@@ -31,11 +31,16 @@ final class Schema
                 url('/assets/img/fotos/social-cumple-pastel-1200.jpg'),
                 url('/assets/img/fotos/proceso-rubor-novia-1200.jpg'),
             ],
-            'hasMap' => $b['maps_url'],
+            'hasMap' => $b['gbp_url'] ?? $b['maps_url'],
             'description' => 'Maquillaje profesional con acabado natural y duradero para novias, quinceañeras, grados y eventos en Bucaramanga y Floridablanca.',
             'telephone' => $b['phone_e164'],
             'email' => $b['email'],
-            'founder' => ['@type' => 'Person', 'name' => $b['owner']],
+            'founder' => [
+                '@type' => 'Person',
+                'name' => $b['owner'],
+                'jobTitle' => 'Maquilladora profesional',
+                'knowsAbout' => ['Maquillaje de novia', 'Maquillaje para quinceañeras', 'Maquillaje social', 'Automaquillaje'],
+            ],
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => $b['address'],
@@ -47,7 +52,8 @@ final class Schema
             'areaServed' => array_map(static fn(string $c): array => ['@type' => 'City', 'name' => $c], $b['area_served']),
             'priceRange' => $b['price_range'],
             'currenciesAccepted' => 'COP',
-            'sameAs' => [$b['instagram'], $b['tiktok'], $b['facebook']],
+            'sameAs' => array_values(array_filter([$b['instagram'], $b['tiktok'], $b['facebook'], $b['gbp_url'] ?? null])),
+            'hasOfferCatalog' => self::offerCatalog(),
         ];
         if (is_array($b['geo']) && count($b['geo']) === 2) {
             $data['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => $b['geo'][0], 'longitude' => $b['geo'][1]];
@@ -61,6 +67,29 @@ final class Schema
             ], $b['opening_hours']);
         }
         return $data;
+    }
+
+    /** Catálogo de packs y cursos con precio vigente (lo leen buscadores y motores de IA). */
+    private static function offerCatalog(): array
+    {
+        $paths = [
+            'pack1' => '/precios-maquillaje-bucaramanga#pk-pack1',
+            'pack2' => '/maquillaje-a-domicilio-bucaramanga',
+            'pack3' => '/maquillaje-de-novia-bucaramanga',
+            'curso-auto' => '/cursos-de-maquillaje-bucaramanga',
+            'curso-pro' => '/cursos-de-maquillaje-bucaramanga',
+        ];
+        $items = [];
+        foreach (\App\Domain\Catalog::packs() + \App\Domain\Catalog::courses() as $code => $item) {
+            $items[] = [
+                '@type' => 'Offer',
+                'name' => $item['name'],
+                'price' => (string) $item['price'],
+                'priceCurrency' => 'COP',
+                'url' => url($paths[$code] ?? '/precios-maquillaje-bucaramanga'),
+            ];
+        }
+        return ['@type' => 'OfferCatalog', 'name' => 'Servicios y cursos de maquillaje 2026', 'itemListElement' => $items];
     }
 
     /** @param list<array{0:string,1:?string}> $crumbs */
@@ -120,7 +149,7 @@ final class Schema
             'name' => $name,
             'description' => $description,
             'inLanguage' => 'es',
-            'provider' => ['@type' => 'Organization', 'name' => 'Make Up by Fletcher', 'sameAs' => url('/')],
+            'provider' => ['@id' => self::businessId()],
             'offers' => [
                 '@type' => 'Offer',
                 'category' => 'Paid',

@@ -28,5 +28,6 @@ return static function (Router $r): void {
     $r->add('GET', '/terminos', [Site\LegalController::class, 'terminos']);
     $r->add('GET', '/sitemap.xml', [Site\SitemapController::class, 'sitemap']);
     $r->add('GET', '/robots.txt', [Site\SitemapController::class, 'robots']);
+    $r->add('GET', '/llms.txt', [Site\SitemapController::class, 'llms']);
     $r->add('GET', '/wa', [Site\WhatsappController::class, 'go']);
 };

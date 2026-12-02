@@ -77,6 +77,87 @@ final class SitemapController extends Controller
         return $times ? gmdate('Y-m-d', max($times)) : null;
     }
 
+    /**
+     * /llms.txt (formato llmstxt.org): resumen del negocio para motores de IA (ChatGPT, Perplexity, Gemini…).
+     * Se arma con el catálogo y la configuración vigentes para que precios y tarifas nunca queden desactualizados.
+     */
+    public function llms(Request $request): Response
+    {
+        $b = config('app.business');
+        $bk = config('app.booking');
+        $cop = static fn(int $v): string => money($v);
+        $packs = \App\Domain\Catalog::packs();
+        $courses = \App\Domain\Catalog::courses();
+        $fees = (array) ($bk['home_fees'] ?? []);
+        asort($fees);
+        $link = static fn(string $label, string $path, string $note = ''): string => '- [' . $label . '](' . url($path) . ')' . ($note !== '' ? ': ' . $note : '');
+
+        $l = [];
+        $l[] = '# ' . $b['legal_name'];
+        $l[] = '';
+        $l[] = '> Maquilladora profesional en Bucaramanga y Floridablanca (Santander, Colombia). '
+            . 'Maquillaje de novia, quinceañera, grados y eventos sociales, en estudio o a domicilio, y cursos de maquillaje. '
+            . 'Creadora: ' . $b['owner'] . '. Acabado natural y duradero. Solo maquillaje (no hacemos peinados). Todo se reserva por WhatsApp.';
+        $l[] = '';
+        $l[] = '- Estudio: ' . $b['address'] . ', ' . $b['city'] . ', ' . $b['region'] . ', Colombia. ' . $b['hours_text'] . '.';
+        $l[] = '- Zona de servicio a domicilio: ' . implode(', ', $b['area_served']) . '.';
+        $l[] = '- WhatsApp y teléfono: ' . $b['phone_display'] . ' · Correo: ' . $b['email'];
+        $l[] = '- Instagram: ' . $b['instagram'];
+        if (!empty($b['gbp_url'])) {
+            $l[] = '- Google Maps: ' . $b['gbp_url'];
+        }
+        $l[] = '';
+        $l[] = '## Servicios y precios ' . gmdate('Y') . ' (COP, por persona)';
+        $l[] = '';
+        foreach ($packs as $p) {
+            $l[] = '- ' . $p['name'] . ': ' . $cop((int) $p['price']) . '. Incluye: ' . implode('; ', $p['includes']) . '.';
+        }
+        if ($fees !== []) {
+            $l[] = '- Domicilio (adicional al servicio, zona urbana): '
+                . implode(', ', array_map(static fn(string $t, int $v): string => $t . ' ' . money($v), array_keys($fees), $fees))
+                . '. En el estudio no tiene costo. Áreas rurales y fincas a convenir.';
+        }
+        $l[] = '';
+        $l[] = '## Cursos (en el estudio de Floridablanca)';
+        $l[] = '';
+        foreach ($courses as $c) {
+            $l[] = '- ' . $c['name'] . ': ' . $cop((int) $c['price']) . (isset($c['format']) ? ' (' . $c['format'] . ')' : '') . '.';
+        }
+        $l[] = '';
+        $l[] = '## Reservas';
+        $l[] = '';
+        $l[] = '- Mínimo ' . (int) $bk['min_days_ahead'] . ' días de anticipación; la fecha se separa con un abono del ' . (int) $bk['deposit_percent'] . ' % (Nequi o Bancolombia).';
+        $l[] = '- Si no puedes asistir, se reagenda; el abono no es reembolsable. Cambios con ' . (int) $bk['change_notice_days'] . ' día de anticipación.';
+        $l[] = '- Temporada alta: octubre a diciembre (bodas y grados).';
+        $l[] = '';
+        $l[] = '## Páginas';
+        $l[] = '';
+        $l[] = $link('Maquillaje de novia en Bucaramanga', '/maquillaje-de-novia-bucaramanga', 'Pack 3 con prueba previa, dos propuestas, video reel y extra fijación');
+        $l[] = $link('Maquillaje para quinceañeras', '/maquillaje-para-quinceaneras-bucaramanga');
+        $l[] = $link('Maquillaje para grados', '/maquillaje-para-grados-bucaramanga');
+        $l[] = $link('Maquillaje a domicilio (tarifas por municipio)', '/maquillaje-a-domicilio-bucaramanga');
+        $l[] = $link('Precios de maquillaje 2026', '/precios-maquillaje-bucaramanga', 'comparación de los tres packs');
+        $l[] = $link('Cursos de maquillaje en Bucaramanga', '/cursos-de-maquillaje-bucaramanga');
+        $l[] = $link('Estudio en Floridablanca', '/estudio-maquillaje-floridablanca', 'dirección y cómo llegar');
+        $l[] = $link('Portafolio', '/portafolio');
+        $l[] = $link('Términos, reservas y abonos', '/terminos');
+        try {
+            $posts = Db::all("SELECT slug, title, meta_description FROM posts WHERE status = 'publicado' AND published_at <= UTC_TIMESTAMP() ORDER BY published_at DESC LIMIT 20");
+            if ($posts !== []) {
+                $l[] = '';
+                $l[] = '## Guías del diario';
+                $l[] = '';
+                foreach ($posts as $p) {
+                    $l[] = $link((string) $p['title'], '/diario/' . $p['slug'], (string) $p['meta_description']);
+                }
+            }
+        } catch (\Throwable $e) {
+            app_log('warning', 'llms.txt sin BD: ' . $e->getMessage());
+        }
+
+        return Response::text(implode("\n", $l) . "\n", 'text/plain')->header('Cache-Control', 'public, max-age=3600');
+    }
+
     public function robots(Request $request): Response
     {
         $lines = ['User-agent: *'];
